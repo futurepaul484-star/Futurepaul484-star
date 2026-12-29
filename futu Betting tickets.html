@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>futu Betting tickets</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .locked-blur { filter: blur(6px); user-select: none; pointer-events: none; }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased transition-colors duration-200 min-h-screen overflow-x-hidden">
+
+  <!-- ==================== LOGIN / SIGN UP GATE ==================== -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-zinc-50 dark:bg-zinc-950 flex flex-col justify-center items-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <!-- Brand Header -->
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/25">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-black tracking-tight leading-tight">futu Betting tickets</h1>
+            <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Football &amp; Basketball Tips</p>
+          </div>
+        </div>
+        <!-- Theme Toggle -->
+        <button type="button" onclick="toggleTheme()" class="p-2.5 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:scale-105 transition" aria-label="Toggle Dark or White Mode">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 mb-5">
+        <button type="button" id="tabLogin" onclick="setAuthMode('login')" class="py-2.5 rounded-xl text-xs font-extrabold transition bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm">
+          Log In
+        </button>
+        <button type="button" id="tabRegister" onclick="setAuthMode('register')" class="py-2.5 rounded-xl text-xs font-extrabold transition text-zinc-500 dark:text-zinc-400">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Auth Form -->
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-zinc-600 dark:text-zinc-300 mb-1.5">Full Name</label>
+          <input id="authName" type="text" required placeholder="e.g. John Doe" class="w-full px-4 py-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-600 dark:text-zinc-300 mb-1.5">Phone Number</label>
+          <input id="authPhone" type="tel" required placeholder="e.g. 0771234567" class="w-full px-4 py-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-zinc-600 dark:text-zinc-300">Password</label>
+            <span id="pwLiveHint" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">4–6 characters</span>
+          </div>
+          <input id="authPassword" type="password" required minlength="4" maxlength="6" oninput="validatePasswordLive(this.value)" placeholder="••••" class="w-full px-4 py-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <p id="authError" class="hidden text-xs font-bold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2"></p>
+
+        <button type="submit" id="authSubmitBtn" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white text-sm font-extrabold shadow-lg shadow-emerald-500/25 transition">
+          Log In &amp; View Tickets
+        </button>
+      </form>
+
+      <!-- Deposit Info Pill -->
+      <div class="mt-5 p-3.5 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+        <div class="text-[11px] text-zinc-600 dark:text-zinc-400">
+          <span class="font-bold text-zinc-900 dark:text-white block">Mobile Money Deposit</span>
+          <span>Unlock tickets via 0744222505</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Instant
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="mainApp" class="hidden min-h-screen flex flex-col pb-24">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-200 dark:border-zinc-800">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-white shrink-0 shadow-md shadow-emerald-500/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-black tracking-tight truncate">futu Betting tickets</h1>
+            <p id="headerUser" class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 truncate">Member</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Admin Mode Toggle -->
+          <button type="button" id="adminToggleBtn" onclick="toggleAdminMode()" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition">
+            Admin: OFF
+          </button>
+          <!-- Theme Toggle -->
+          <button type="button" onclick="toggleTheme()" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200" aria-label="Toggle Theme">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+          <!-- Logout -->
+          <button type="button" onclick="logout()" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-rose-500" aria-label="Log Out" title="Log Out">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl w-full mx-auto px-4 pt-4 space-y-4">
+
+      <!-- Admin Quick Action Strip -->
+      <div id="adminToolbar" class="hidden flex flex-wrap items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+        <div>
+          <p class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">Admin Management Active</p>
+          <p class="text-[11px] text-zinc-600 dark:text-zinc-400">Post tickets, edit ticket prices, and approve Mobile Money payments.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openPricesModal()" class="px-3.5 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-extrabold shadow-sm active:scale-95 transition">
+            Edit Prices
+          </button>
+          <button type="button" onclick="openPaymentsModal()" class="relative px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+            <span>Payments</span>
+            <span id="pendingPaymentsBadge" class="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-black">0</span>
+          </button>
+          <button type="button" onclick="openTicketModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-md shadow-emerald-500/20">
+            + Add Ticket
+          </button>
+        </div>
+      </div>
+
+      <!-- Deposit Banner -->
+      <div class="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 shadow-sm">
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Pay to Unlock Tickets</p>
+          <p class="text-xs sm:text-sm font-extrabold truncate">Mobile Money: <span class="font-mono text-emerald-600 dark:text-emerald-400">0744222505</span></p>
+        </div>
+        <button type="button" onclick="copyText('0744222505', 'Number 0744222505 copied!')" class="px-3 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-extrabold shrink-0 active:scale-95 transition">
+          Copy Number
+        </button>
+      </div>
+
+      <!-- Dynamic Tiered Pricing Overview Cards -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="setTier(activeTier === 'Safe' ? 'All' : 'Safe')" class="text-left p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 transition">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Safe Tier</span>
+          <p id="cardPriceSafe" class="text-base sm:text-lg font-black mt-0.5">UGX 1,500</p>
+          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">High consistency</p>
+        </button>
+        <button type="button" onclick="setTier(activeTier === 'Medium' ? 'All' : 'Medium')" class="text-left p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-sky-500/50 transition">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Medium Tier</span>
+          <p id="cardPriceMedium" class="text-base sm:text-lg font-black mt-0.5">UGX 1,000</p>
+          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">Balanced value</p>
+        </button>
+        <button type="button" onclick="setTier(activeTier === 'High' ? 'All' : 'High')" class="text-left p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-amber-500/50 transition">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">High Tier</span>
+          <p id="cardPriceHigh" class="text-base sm:text-lg font-black mt-0.5">UGX 800</p>
+          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">Big odds slips</p>
+        </button>
+        <button type="button" onclick="setTier(activeTier === 'Jackpot' ? 'All' : 'Jackpot')" class="text-left p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-purple-500/50 transition">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400">Jackpot</span>
+          <p id="cardPriceJackpot" class="text-base sm:text-lg font-black mt-0.5">UGX 500</p>
+          <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">Mega multiplier</p>
+        </button>
+      </section>
+
+      <!-- Top Stats Strip -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total Tickets</p>
+          <p id="statTotal" class="text-xl font-black mt-0.5">0</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Win Rate</p>
+          <div class="flex items-baseline gap-1.5 mt-0.5">
+            <p id="statWinRate" class="text-xl font-black text-emerald-600 dark:text-emerald-400">0%</p>
+            <span id="statRecord" class="text-[10px] font-bold text-zinc-400">0W-0L</span>
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Unlocked</p>
+          <p id="statUnlocked" class="text-xl font-black mt-0.5">0</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Active Payout</p>
+          <p id="statPayout" class="text-sm sm:text-base font-black text-emerald-600 dark:text-emerald-400 mt-1 truncate">UGX 0</p>
+        </div>
+      </section>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Search league, match, pick, bookmaker, code..." class="w-full pl-10 pr-10 py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm" />
+        <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-white" aria-label="Clear search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sector Filter -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-sport="All" onclick="setSport('All')" class="sport-btn px-4 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">All Sports</button>
+        <button type="button" data-sport="Football" onclick="setSport('Football')" class="sport-btn px-4 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">Football</button>
+        <button type="button" data-sport="Basketball" onclick="setSport('Basketball')" class="sport-btn px-4 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">Basketball</button>
+      </div>
+
+      <!-- Dynamic Tier Filter -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-tier="All" onclick="setTier('All')" class="tier-btn px-3.5 py-2 rounded-xl text-[11px] font-extrabold whitespace-nowrap transition">All Tiers</button>
+        <button type="button" data-tier="Safe" id="tierBtnSafe" onclick="setTier('Safe')" class="tier-btn px-3.5 py-2 rounded-xl text-[11px] font-extrabold whitespace-nowrap transition">Safe (1,500)</button>
+        <button type="button" data-tier="Medium" id="tierBtnMedium" onclick="setTier('Medium')" class="tier-btn px-3.5 py-2 rounded-xl text-[11px] font-extrabold whitespace-nowrap transition">Medium (1,000)</button>
+        <button type="button" data-tier="High" id="tierBtnHigh" onclick="setTier('High')" class="tier-btn px-3.5 py-2 rounded-xl text-[11px] font-extrabold whitespace-nowrap transition">High (800)</button>
+        <button type="button" data-tier="Jackpot" id="tierBtnJackpot" onclick="setTier('Jackpot')" class="tier-btn px-3.5 py-2 rounded-xl text-[11px] font-extrabold whitespace-nowrap transition">Jackpot (500)</button>
+      </div>
+
+      <!-- Status & Lock Filters -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-status="All" onclick="setStatus('All')" class="status-btn px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition">All</button>
+        <button type="button" data-status="Pending" onclick="setStatus('Pending')" class="status-btn px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition">Pending</button>
+        <button type="button" data-status="Won" onclick="setStatus('Won')" class="status-btn px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition">Won</button>
+        <button type="button" data-status="Lost" onclick="setStatus('Lost')" class="status-btn px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition">Lost</button>
+        <button type="button" data-status="Locked" onclick="setStatus('Locked')" class="status-btn px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition">Locked</button>
+        <button type="button" data-status="Unlocked" onclick="setStatus('Unlocked')" class="status-btn px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition">Unlocked</button>
+      </div>
+
+      <!-- Tickets Grid -->
+      <section id="ticketsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-14 px-4 rounded-3xl bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-700">
+        <p class="text-sm font-extrabold">No matching tickets found</p>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Try changing your filters or search keyword.</p>
+      </div>
+    </main>
+
+    <!-- Floating Add Button (Admin only) -->
+    <button id="fabAddBtn" type="button" onclick="openTicketModal()" class="hidden fixed bottom-5 right-5 z-30 w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center active:scale-95 transition" aria-label="Add Ticket">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ==================== ADMIN MANAGE TICKET PRICES MODAL ==================== -->
+  <div id="pricesModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 mb-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Admin Pricing Control</p>
+          <h2 class="text-base font-black leading-snug">Manage Ticket Prices (UGX)</h2>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Changes immediately update pricing cards and checkout amounts.</p>
+        </div>
+        <button type="button" onclick="closePricesModal()" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="handlePricesSubmit(event)" class="space-y-3.5">
+        <div class="p-3 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
+          <label class="block text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mb-1">Safe Tier Price (UGX)</label>
+          <input id="priceInputSafe" type="number" min="0" step="50" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-black focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="p-3 rounded-2xl bg-sky-500/5 border border-sky-500/20">
+          <label class="block text-xs font-extrabold text-sky-700 dark:text-sky-400 mb-1">Medium Tier Price (UGX)</label>
+          <input id="priceInputMedium" type="number" min="0" step="50" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-black focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div class="p-3 rounded-2xl bg-amber-500/5 border border-amber-500/20">
+          <label class="block text-xs font-extrabold text-amber-700 dark:text-amber-400 mb-1">High Tier Price (UGX)</label>
+          <input id="priceInputHigh" type="number" min="0" step="50" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-black focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="p-3 rounded-2xl bg-purple-500/5 border border-purple-500/20">
+          <label class="block text-xs font-extrabold text-purple-700 dark:text-purple-400 mb-1">Jackpot Tier Price (UGX)</label>
+          <input id="priceInputJackpot" type="number" min="0" step="50" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-black focus:outline-none focus:ring-2 focus:ring-purple-500" />
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300 pt-1 cursor-pointer">
+          <input id="applyToAllCheckbox" type="checkbox" class="rounded border-zinc-300 text-emerald-500 focus:ring-emerald-500" />
+          <span>Also reset custom-priced tickets to match new tier prices</span>
+        </label>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold shadow-lg shadow-emerald-500/25">
+          Save Ticket Prices
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PAY TO VIEW MODAL ==================== -->
+  <div id="payModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 mb-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Unlock Ticket</p>
+          <h2 id="payTicketTitle" class="text-base font-black leading-snug">Ticket Title</h2>
+        </div>
+        <button type="button" onclick="closePayModal()" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-2 mb-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Amount to Send:</span>
+          <span id="payTicketPrice" class="text-base font-black text-emerald-600 dark:text-emerald-400">UGX 1,500</span>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-emerald-500/20">
+          <div>
+            <span class="block text-[10px] font-bold uppercase text-zinc-500 dark:text-zinc-400">Send Mobile Money To</span>
+            <span class="text-lg font-mono font-black tracking-wider">0744222505</span>
+          </div>
+          <button type="button" onclick="copyText('0744222505', 'Copied 0744222505!')" class="px-3 py-2 rounded-xl bg-emerald-500 text-white text-xs font-extrabold active:scale-95 transition">
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <form onsubmit="handlePaymentSubmit(event)" class="space-y-3.5">
+        <input type="hidden" id="payTicketId" />
+        <div>
+          <label class="block text-xs font-bold mb-1">Your Mobile Money Phone Number</label>
+          <input id="paySenderPhone" type="tel" required placeholder="0771234567" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Transaction ID / Reference</label>
+          <input id="payTxId" type="text" required placeholder="e.g. 28391044512" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold shadow-lg shadow-emerald-500/25">
+          Submit Payment Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN ADD / EDIT TICKET MODAL ==================== -->
+  <div id="ticketModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="ticketModalTitle" class="text-base font-black">Post New Ticket</h2>
+        <button type="button" onclick="closeTicketModal()" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleTicketSubmit(event)" class="space-y-3">
+        <input type="hidden" id="editTicketId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Sector</label>
+            <select id="inputSport" class="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm">
+              <option value="Football">Football</option>
+              <option value="Basketball">Basketball</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Tier</label>
+            <select id="inputTier" onchange="updateCustomPricePlaceholder()" class="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm">
+              <option value="Safe">Safe</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Jackpot">Jackpot</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Match / Title</label>
+            <input id="inputTitle" type="text" required placeholder="e.g. Arsenal vs Chelsea" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">League</label>
+            <input id="inputLeague" type="text" placeholder="e.g. Premier League / NBA" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold mb-1">Pick / Selections (one per line)</label>
+          <textarea id="inputPick" rows="2" required placeholder="Arsenal Win & Over 1.5&#10;Man City vs Fulham - Home Win" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm"></textarea>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Odds</label>
+            <input id="inputOdds" type="number" step="0.01" min="1.01" required oninput="updateLivePayoutPreview()" placeholder="2.45" class="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Stake (UGX)</label>
+            <input id="inputStake" type="number" step="100" min="0" oninput="updateLivePayoutPreview()" placeholder="50000" class="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Custom Price</label>
+            <input id="inputPrice" type="number" step="50" min="0" placeholder="Tier default" class="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-bold" />
+          </div>
+        </div>
+        <p id="customPriceHint" class="text-[10px] text-zinc-500 dark:text-zinc-400 -mt-1.5">Leave blank to use default tier price (UGX 1,500).</p>
+
+        <!-- Live Payout Calculation -->
+        <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-zinc-600 dark:text-zinc-300">Live Potential Payout (Odds × Stake)</span>
+          <span id="livePayoutPreview" class="text-xs font-black text-emerald-600 dark:text-emerald-400">UGX 0</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Booking Code</label>
+            <input id="inputCode" type="text" required placeholder="BC78X2" class="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-mono uppercase" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Bookmaker</label>
+            <input id="inputBookmaker" type="text" placeholder="BetPawa" class="w-full px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Status</label>
+            <select id="inputStatus" class="w-full px-2.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm">
+              <option value="Pending">Pending</option>
+              <option value="Won">Won</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Kickoff Time</label>
+            <input id="inputKickoff" type="text" placeholder="Today, 20:00 EAT" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Notes</label>
+            <input id="inputNotes" type="text" placeholder="Short reasoning..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold shadow-lg shadow-emerald-500/25">
+          Save Ticket
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PAYMENTS APPROVAL MODAL ==================== -->
+  <div id="paymentsModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4 shrink-0">
+        <div>
+          <h2 class="text-base font-black">Mobile Money Payment Requests</h2>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Approve requests to unlock tickets for the user.</p>
+        </div>
+        <button type="button" onclick="closePaymentsModal()" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="paymentsList" class="space-y-2.5 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-200">
+    <div id="toastMessage" class="px-4 py-2.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold shadow-xl">Done!</div>
+  </div>
+
+  <!-- ==================== PURE LOCALSTORAGE APP LOGIC ==================== -->
+  <script>
+    const KEYS = {
+      THEME: 'futu_local_theme_v1',
+      SESSION: 'futu_local_session_v1',
+      USERS: 'futu_local_users_v1',
+      TICKETS: 'futu_local_tickets_v1',
+      PAYMENTS: 'futu_local_payments_v1',
+      TIER_PRICES: 'futu_local_tier_prices_v1'
+    };
+
+    const DEFAULT_TIER_PRICES = {
+      Safe: 1500,
+      Medium: 1000,
+      High: 800,
+      Jackpot: 500
+    };
+
+    const DEFAULT_TICKETS = [
+      {
+        id: 'tkt-fb-safe-1',
+        sport: 'Football',
+        tier: 'Safe',
+        title: 'Arsenal vs Wolves',
+        league: 'Premier League',
+        picks: ['Arsenal Home Win', 'Over 1.5 Total Goals'],
+        odds: 1.85,
+        stake: 50000,
+        customPrice: null,
+        code: 'SAFE88',
+        bookmaker: 'BetPawa',
+        status: 'Pending',
+        date: 'Today, 18:00 EAT',
+        notes: 'Strong home form and attacking control.'
+      },
+      {
+        id: 'tkt-bb-med-1',
+        sport: 'Basketball',
+        tier: 'Medium',
+        title: 'Celtics vs Heat',
+        league: 'NBA',
+        picks: ['Boston Celtics -4.5 Handicap', 'Over 214.5 Total Points'],
+        odds: 3.15,
+        stake: 30000,
+        customPrice: null,
+        code: 'NBA315',
+        bookmaker: 'SportyBet',
+        status: 'Pending',
+        date: 'Tonight, 02:30 EAT',
+        notes: 'High offensive efficiency projected.'
+      },
+      {
+        id: 'tkt-fb-high-1',
+        sport: 'Football',
+        tier: 'High',
+        title: 'Real Madrid vs Sevilla',
+        league: 'La Liga',
+        picks: ['Both Teams to Score & Over 2.5 Goals', 'Vinicius Jr 1+ Shot on Target'],
+        odds: 6.40,
+        stake: 15000,
+        customPrice: null,
+        code: 'HIGH64',
+        bookmaker: '1xBet',
+        status: 'Won',
+        date: 'Yesterday',
+        notes: 'Open attacking game delivered cleanly.'
+      },
+      {
+        id: 'tkt-bb-jack-1',
+        sport: 'Basketball',
+        tier: 'Jackpot',
+        title: 'EuroLeague & NBA Mega Slip',
+        league: 'Mixed Basketball',
+        picks: ['6-Leg Spread & Totals Accumulator', 'Anchored by home favorites'],
+        odds: 42.50,
+        stake: 2000,
+        customPrice: null,
+        code: 'JACK42',
+        bookmaker: 'BetPawa',
+        status: 'Pending',
+        date: 'Saturday, 20:00 EAT',
+        notes: 'Low stake, high upside jackpot ticket.'
+      }
+    ];
+
+    let authMode = 'login';
+    let currentUser = null;
+    let isAdmin = false;
+    let tierPrices = { ...DEFAULT_TIER_PRICES };
+    let tickets = [];
+    let payments = [];
+    let activeSport = 'All';
+    let activeTier = 'All';
+    let activeStatus = 'All';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // Storage helpers
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function getTicketPrice(ticket) {
+      if (ticket && ticket.customPrice !== null && ticket.customPrice !== undefined && ticket.customPrice !== '') {
+        return Number(ticket.customPrice);
+      }
+      return Number(tierPrices[ticket.tier] ?? DEFAULT_TIER_PRICES[ticket.tier] ?? 1000);
+    }
+
+    // Theme
+    function initTheme() {
+      const saved = localStorage.getItem(KEYS.THEME);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    // Toast
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2400);
+    }
+
+    // Safe clipboard copy
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg || 'Copied!');
+      } catch (e) {
+        showToast('Could not copy');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatUGX(amount) {
+      return `UGX ${Math.round(Number(amount) || 0).toLocaleString()}`;
+    }
+
+    // Inline password validation (4-6 characters)
+    function validatePasswordLive(val) {
+      const hint = document.getElementById('pwLiveHint');
+      if (val.length === 0) {
+        hint.textContent = '4–6 characters';
+        hint.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
+      } else if (val.length < 4) {
+        hint.textContent = `Too short (${val.length}/4 min)`;
+        hint.className = 'text-[11px] font-semibold text-rose-500';
+      } else if (val.length > 6) {
+        hint.textContent = 'Max 6 characters';
+        hint.className = 'text-[11px] font-semibold text-rose-500';
+      } else {
+        hint.textContent = `Valid (${val.length}/6)`;
+        hint.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
+      }
+    }
+
+    // Auth
+    function setAuthMode(mode) {
+      authMode = mode;
+      const loginTab = document.getElementById('tabLogin');
+      const regTab = document.getElementById('tabRegister');
+      const btn = document.getElementById('authSubmitBtn');
+      const activeCls = 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm';
+      const inactiveCls = 'text-zinc-500 dark:text-zinc-400';
+
+      if (mode === 'login') {
+        loginTab.className = `py-2.5 rounded-xl text-xs font-extrabold transition ${activeCls}`;
+        regTab.className = `py-2.5 rounded-xl text-xs font-extrabold transition ${inactiveCls}`;
+        btn.textContent = 'Log In & View Tickets';
+      } else {
+        regTab.className = `py-2.5 rounded-xl text-xs font-extrabold transition ${activeCls}`;
+        loginTab.className = `py-2.5 rounded-xl text-xs font-extrabold transition ${inactiveCls}`;
+        btn.textContent = 'Create Account';
+      }
+      document.getElementById('authError').classList.add('hidden');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const phone = document.getElementById('authPhone').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const err = document.getElementById('authError');
+
+      if (!name) {
+        err.textContent = 'Please enter your full name.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!phone || phone.length < 7) {
+        err.textContent = 'Please enter a valid phone number.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (password.length < 4 || password.length > 6) {
+        err.textContent = 'Password must be strictly 4 to 6 characters long.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+
+      const users = loadJSON(KEYS.USERS, []);
+      if (authMode === 'register') {
+        if (users.some(u => u.phone === phone)) {
+          err.textContent = 'Phone number already registered. Switch to Log In.';
+          err.classList.remove('hidden');
+          return;
+        }
+        users.push({ name, phone, password });
+        saveJSON(KEYS.USERS, users);
+        currentUser = { name, phone };
+        saveJSON(KEYS.SESSION, currentUser);
+        showToast(`Welcome, ${name}!`);
+      } else {
+        const found = users.find(u => u.phone === phone && u.password === password);
+        if (!found) {
+          if (users.length === 0) {
+            users.push({ name, phone, password });
+            saveJSON(KEYS.USERS, users);
+            currentUser = { name, phone };
+            saveJSON(KEYS.SESSION, currentUser);
+            showToast(`Account created! Welcome, ${name}`);
+          } else {
+            err.textContent = 'Incorrect phone number or password.';
+            err.classList.remove('hidden');
+            return;
+          }
+        } else {
+          currentUser = { name: found.name, phone: found.phone };
+          saveJSON(KEYS.SESSION, currentUser);
+          showToast(`Welcome back, ${currentUser.name}!`);
+        }
+      }
+      enterApp();
+    }
+
+    function enterApp() {
+      document.getElementById('authGate').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      document.getElementById('headerUser').textContent = `${currentUser.name} (${currentUser.phone})`;
+      render();
+    }
+
+    function logout() {
+      currentUser = null;
+      isAdmin = false;
+      localStorage.removeItem(KEYS.SESSION);
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('authGate').classList.remove('hidden');
+      document.getElementById('adminToolbar').classList.add('hidden');
+      document.getElementById('fabAddBtn').classList.add('hidden');
+      updateAdminBtn();
+    }
+
+    // Admin Mode
+    function toggleAdminMode() {
+      isAdmin = !isAdmin;
+      updateAdminBtn();
+      document.getElementById('adminToolbar').classList.toggle('hidden', !isAdmin);
+      document.getElementById('fabAddBtn').classList.toggle('hidden', !isAdmin);
+      render();
+      showToast(isAdmin ? 'Admin Mode ON' : 'Admin Mode OFF');
+    }
+    function updateAdminBtn() {
+      const btn = document.getElementById('adminToggleBtn');
+      if (isAdmin) {
+        btn.textContent = 'Admin: ON';
+        btn.className = 'px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-emerald-500 bg-emerald-500 text-white transition';
+      } else {
+        btn.textContent = 'Admin: OFF';
+        btn.className = 'px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition';
+      }
+    }
+
+    // Manage Ticket Prices Modal
+    function openPricesModal() {
+      document.getElementById('priceInputSafe').value = tierPrices.Safe;
+      document.getElementById('priceInputMedium').value = tierPrices.Medium;
+      document.getElementById('priceInputHigh').value = tierPrices.High;
+      document.getElementById('priceInputJackpot').value = tierPrices.Jackpot;
+      document.getElementById('applyToAllCheckbox').checked = false;
+      document.getElementById('pricesModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePricesModal() {
+      document.getElementById('pricesModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function handlePricesSubmit(e) {
+      e.preventDefault();
+      tierPrices = {
+        Safe: Math.max(0, Number(document.getElementById('priceInputSafe').value) || 0),
+        Medium: Math.max(0, Number(document.getElementById('priceInputMedium').value) || 0),
+        High: Math.max(0, Number(document.getElementById('priceInputHigh').value) || 0),
+        Jackpot: Math.max(0, Number(document.getElementById('priceInputJackpot').value) || 0)
+      };
+      saveJSON(KEYS.TIER_PRICES, tierPrices);
+
+      if (document.getElementById('applyToAllCheckbox').checked) {
+        tickets = tickets.map(t => ({ ...t, customPrice: null }));
+        saveJSON(KEYS.TICKETS, tickets);
+      }
+
+      closePricesModal();
+      render();
+      showToast('Ticket prices updated!');
+    }
+
+    // Filters
+    function setSport(sport) { activeSport = sport; render(); }
+    function setTier(tier) { activeTier = tier; render(); }
+    function setStatus(status) { activeStatus = status; render(); }
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
+      render();
+    }
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+    }
+
+    function getTicketAccess(ticketId) {
+      if (isAdmin) return 'approved';
+      if (!currentUser) return 'locked';
+      const mine = payments.filter(p => p.ticketId === ticketId && p.userPhone === currentUser.phone);
+      if (mine.some(p => p.status === 'Approved')) return 'approved';
+      if (mine.some(p => p.status === 'Pending')) return 'pending';
+      return 'locked';
+    }
+
+    // Pay Modal
+    function openPayModal(ticketId) {
+      const t = tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      const fee = getTicketPrice(t);
+      document.getElementById('payTicketId').value = t.id;
+      document.getElementById('payTicketTitle').textContent = t.title;
+      document.getElementById('payTicketPrice').textContent = formatUGX(fee);
+      document.getElementById('paySenderPhone').value = currentUser ? currentUser.phone : '';
+      document.getElementById('payTxId').value = '';
+      document.getElementById('payModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePayModal() {
+      document.getElementById('payModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function handlePaymentSubmit(e) {
+      e.preventDefault();
+      const ticketId = document.getElementById('payTicketId').value;
+      const senderPhone = document.getElementById('paySenderPhone').value.trim();
+      const txId = document.getElementById('payTxId').value.trim().toUpperCase();
+      const t = tickets.find(x => x.id === ticketId);
+      if (!t || !currentUser) return;
+
+      const fee = getTicketPrice(t);
+      payments.unshift({
+        id: 'pay-' + Date.now(),
+        ticketId,
+        ticketTitle: t.title,
+        amount: fee,
+        userName: currentUser.name,
+        userPhone: currentUser.phone,
+        senderPhone,
+        txId,
+        status: 'Pending',
+        time: new Date().toLocaleString()
+      });
+      saveJSON(KEYS.PAYMENTS, payments);
+      closePayModal();
+      render();
+      showToast('Payment request sent! Approve it in Admin Mode.');
+    }
+
+    // Admin Payments Modal
+    function openPaymentsModal() {
+      renderPaymentsList();
+      document.getElementById('paymentsModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePaymentsModal() {
+      document.getElementById('paymentsModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function updatePaymentStatus(payId, status) {
+      const p = payments.find(x => x.id === payId);
+      if (p) {
+        p.status = status;
+        saveJSON(KEYS.PAYMENTS, payments);
+      }
+      renderPaymentsList();
+      render();
+      showToast(`Payment ${status}!`);
+    }
+    function renderPaymentsList() {
+      const list = document.getElementById('paymentsList');
+      if (payments.length === 0) {
+        list.innerHTML = `<p class="text-xs text-zinc-500 dark:text-zinc-400 text-center py-8">No payment requests yet.</p>`;
+        return;
+      }
+      list.innerHTML = payments.map(p => {
+        const badge = p.status === 'Approved'
+          ? 'bg-emerald-500 text-white'
+          : p.status === 'Rejected'
+          ? 'bg-rose-500 text-white'
+          : 'bg-amber-500/20 text-amber-700 dark:text-amber-300';
+        return `
+          <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold">${escapeHtml(p.ticketTitle)}</p>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400">${escapeHtml(p.userName)} • ${escapeHtml(p.senderPhone)}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase ${badge}">${escapeHtml(p.status)}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono bg-white dark:bg-zinc-900 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800">
+              <span>REF: <strong>${escapeHtml(p.txId)}</strong></span>
+              <span class="font-sans font-bold text-emerald-600 dark:text-emerald-400">${formatUGX(p.amount)}</span>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="updatePaymentStatus('${p.id}', 'Approved')" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold">Approve &amp; Unlock</button>
+              <button type="button" onclick="updatePaymentStatus('${p.id}', 'Rejected')" class="flex-1 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-600 hover:text-white text-[11px] font-bold">Reject</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Add / Edit Ticket Modal
+    function updateCustomPricePlaceholder() {
+      const tier = document.getElementById('inputTier').value;
+      const defaultFee = tierPrices[tier] ?? 1000;
+      document.getElementById('inputPrice').placeholder = `${defaultFee}`;
+      document.getElementById('customPriceHint').textContent = `Leave blank to use default ${tier} tier price (${formatUGX(defaultFee)}).`;
+    }
+    function updateLivePayoutPreview() {
+      const odds = parseFloat(document.getElementById('inputOdds').value) || 0;
+      const stake = parseFloat(document.getElementById('inputStake').value) || 0;
+      document.getElementById('livePayoutPreview').textContent = formatUGX(odds * stake);
+    }
+    function openTicketModal(ticketId = null) {
+      document.getElementById('ticketModalTitle').textContent = ticketId ? 'Edit Ticket' : 'Post New Ticket';
+      document.getElementById('editTicketId').value = ticketId || '';
+
+      if (ticketId) {
+        const t = tickets.find(x => x.id === ticketId);
+        if (!t) return;
+        document.getElementById('inputSport').value = t.sport || 'Football';
+        document.getElementById('inputTier').value = t.tier || 'Safe';
+        document.getElementById('inputTitle').value = t.title || '';
+        document.getElementById('inputLeague').value = t.league || '';
+        document.getElementById('inputPick').value = (t.picks || []).join('\n');
+        document.getElementById('inputOdds').value = t.odds || '';
+        document.getElementById('inputStake').value = t.stake || '';
+        document.getElementById('inputPrice').value = (t.customPrice !== null && t.customPrice !== undefined) ? t.customPrice : '';
+        document.getElementById('inputCode').value = t.code || '';
+        document.getElementById('inputBookmaker').value = t.bookmaker || 'BetPawa';
+        document.getElementById('inputStatus').value = t.status || 'Pending';
+        document.getElementById('inputKickoff').value = t.date || '';
+        document.getElementById('inputNotes').value = t.notes || '';
+      } else {
+        document.getElementById('inputSport').value = 'Football';
+        document.getElementById('inputTier').value = 'Safe';
+        document.getElementById('inputTitle').value = '';
+        document.getElementById('inputLeague').value = '';
+        document.getElementById('inputPick').value = '';
+        document.getElementById('inputOdds').value = '';
+        document.getElementById('inputStake').value = '';
+        document.getElementById('inputPrice').value = '';
+        document.getElementById('inputCode').value = '';
+        document.getElementById('inputBookmaker').value = 'BetPawa';
+        document.getElementById('inputStatus').value = 'Pending';
+        document.getElementById('inputKickoff').value = 'Today, 20:00 EAT';
+        document.getElementById('inputNotes').value = '';
+      }
+      updateCustomPricePlaceholder();
+      updateLivePayoutPreview();
+      document.getElementById('ticketModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeTicketModal() {
+      document.getElementById('ticketModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function handleTicketSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editTicketId').value;
+      const picks = document.getElementById('inputPick').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const rawCustom = document.getElementById('inputPrice').value.trim();
+      const customPrice = rawCustom === '' ? null : Math.max(0, Number(rawCustom));
+
+      const data = {
+        id: editId || 'tkt-' + Date.now(),
+        sport: document.getElementById('inputSport').value,
+        tier: document.getElementById('inputTier').value,
+        title: document.getElementById('inputTitle').value.trim(),
+        league: document.getElementById('inputLeague').value.trim() || 'League Match',
+        picks: picks.length ? picks : ['Custom pick'],
+        odds: parseFloat(document.getElementById('inputOdds').value) || 1.01,
+        stake: parseFloat(document.getElementById('inputStake').value) || 0,
+        customPrice,
+        code: document.getElementById('inputCode').value.trim().toUpperCase(),
+        bookmaker: document.getElementById('inputBookmaker').value.trim() || 'BetPawa',
+        status: document.getElementById('inputStatus').value,
+        date: document.getElementById('inputKickoff').value.trim() || 'Upcoming',
+        notes: document.getElementById('inputNotes').value.trim()
+      };
+
+      if (editId) {
+        const idx = tickets.findIndex(x => x.id === editId);
+        if (idx !== -1) tickets[idx] = data;
+      } else {
+        tickets.unshift(data);
+      }
+      saveJSON(KEYS.TICKETS, tickets);
+      closeTicketModal();
+      render();
+      showToast(editId ? 'Ticket updated!' : 'New ticket posted!');
+    }
+    function updateTicketStatus(id, status) {
+      const t = tickets.find(x => x.id === id);
+      if (t) {
+        t.status = status;
+        saveJSON(KEYS.TICKETS, tickets);
+        render();
+        showToast(`Marked as ${status}`);
+      }
+    }
+    function deleteTicket(id) {
+      tickets = tickets.filter(x => x.id !== id);
+      saveJSON(KEYS.TICKETS, tickets);
+      render();
+      showToast('Ticket deleted');
+    }
+
+    // Main Render
+    function render() {
+      // Update pricing overview cards & tier filter buttons dynamically
+      document.getElementById('cardPriceSafe').textContent = formatUGX(tierPrices.Safe);
+      document.getElementById('cardPriceMedium').textContent = formatUGX(tierPrices.Medium);
+      document.getElementById('cardPriceHigh').textContent = formatUGX(tierPrices.High);
+      document.getElementById('cardPriceJackpot').textContent = formatUGX(tierPrices.Jackpot);
+
+      document.getElementById('tierBtnSafe').textContent = `Safe (${tierPrices.Safe.toLocaleString()})`;
+      document.getElementById('tierBtnMedium').textContent = `Medium (${tierPrices.Medium.toLocaleString()})`;
+      document.getElementById('tierBtnHigh').textContent = `High (${tierPrices.High.toLocaleString()})`;
+      document.getElementById('tierBtnJackpot').textContent = `Jackpot (${tierPrices.Jackpot.toLocaleString()})`;
+
+      const won = tickets.filter(t => t.status === 'Won').length;
+      const lost = tickets.filter(t => t.status === 'Lost').length;
+      const settled = won + lost;
+      const winRate = settled > 0 ? Math.round((won / settled) * 100) : 0;
+      const activePayout = tickets
+        .filter(t => t.status === 'Pending')
+        .reduce((sum, t) => sum + ((Number(t.odds) || 0) * (Number(t.stake) || 0)), 0);
+      const unlockedCount = tickets.filter(t => getTicketAccess(t.id) === 'approved').length;
+
+      document.getElementById('statTotal').textContent = tickets.length;
+      document.getElementById('statWinRate').textContent = `${winRate}%`;
+      document.getElementById('statRecord').textContent = `${won}W-${lost}L`;
+      document.getElementById('statUnlocked').textContent = unlockedCount;
+      document.getElementById('statPayout').textContent = formatUGX(activePayout);
+      document.getElementById('pendingPaymentsBadge').textContent = payments.filter(p => p.status === 'Pending').length;
+
+      // Highlight filter buttons
+      document.querySelectorAll('.sport-btn').forEach(btn => {
+        const active = btn.dataset.sport === activeSport;
+        btn.className = active
+          ? 'sport-btn px-4 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap transition bg-emerald-500 text-white shadow-md shadow-emerald-500/20'
+          : 'sport-btn px-4 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap transition bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300';
+      });
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        const active = btn.dataset.tier === activeTier;
+        btn.className = active
+          ? 'tier-btn px-3.5 py-2 rounded-xl text-[11px] font-extrabold whitespace-nowrap transition bg-zinc-900 dark:bg-white text-white dark:text-zinc-900'
+          : 'tier-btn px-3.5 py-2 rounded-xl text-[11px] font-extrabold whitespace-nowrap transition bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400';
+      });
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        const active = btn.dataset.status === activeStatus;
+        btn.className = active
+          ? 'status-btn px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+          : 'status-btn px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50';
+      });
+
+      const filtered = tickets.filter(t => {
+        const access = getTicketAccess(t.id);
+        if (activeSport !== 'All' && t.sport !== activeSport) return false;
+        if (activeTier !== 'All' && t.tier !== activeTier) return false;
+        if (activeStatus === 'Locked' && access === 'approved') return false;
+        if (activeStatus === 'Unlocked' && access !== 'approved') return false;
+        if (['Pending', 'Won', 'Lost'].includes(activeStatus) && t.status !== activeStatus) return false;
+        if (searchQuery) {
+          const searchable = [t.title, t.league, t.bookmaker, t.sport, t.tier];
+          if (access === 'approved') searchable.push(t.code, t.notes || '', ...(t.picks || []));
+          return searchable.join(' ').toLowerCase().includes(searchQuery);
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('ticketsGrid');
+      const empty = document.getElementById('emptyState');
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(t => {
+        const access = getTicketAccess(t.id);
+        const isUnlocked = access === 'approved';
+        const fee = getTicketPrice(t);
+        const isCustomPrice = t.customPrice !== null && t.customPrice !== undefined && t.customPrice !== '';
+        const payout = (Number(t.odds) || 0) * (Number(t.stake) || 0);
+        const statusCls = t.status === 'Won'
+          ? 'bg-emerald-500 text-white'
+          : t.status === 'Lost'
+          ? 'bg-rose-500 text-white'
+          : 'bg-amber-500/15 text-amber-700 dark:text-amber-300';
+
+        return `
+          <article class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-5 flex flex-col gap-3 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-zinc-100 dark:bg-zinc-800">${escapeHtml(t.sport)}</span>
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">${escapeHtml(t.tier)}</span>
+                <span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">${formatUGX(fee)}${isCustomPrice ? ' ★' : ''}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase ${statusCls}">${escapeHtml(t.status)}</span>
+            </div>
+
+            <div>
+              <h3 class="text-sm sm:text-base font-black leading-snug">${escapeHtml(t.title)}</h3>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">${escapeHtml(t.league || '')} • ${escapeHtml(t.bookmaker || 'BetPawa')} • ${escapeHtml(t.date || 'Upcoming')}</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-center">
+              <div>
+                <span class="block text-[9px] font-bold uppercase text-zinc-400">Odds</span>
+                <span class="text-xs sm:text-sm font-black">${Number(t.odds).toFixed(2)}</span>
+              </div>
+              <div>
+                <span class="block text-[9px] font-bold uppercase text-zinc-400">Stake</span>
+                <span class="text-xs font-extrabold">${formatUGX(t.stake || 0)}</span>
+              </div>
+              <div>
+                <span class="block text-[9px] font-bold uppercase text-zinc-400">Payout</span>
+                <span class="text-xs font-black text-emerald-600 dark:text-emerald-400">${formatUGX(payout)}</span>
+              </div>
+            </div>
+
+            <div class="relative rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3.5">
+              <div class="${isUnlocked ? '' : 'locked-blur'} space-y-2">
+                <ul class="space-y-1 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  ${(t.picks || []).map(p => `<li class="flex items-start gap-1.5"><span class="text-emerald-500">•</span><span>${escapeHtml(p)}</span></li>`).join('')}
+                </ul>
+                ${t.notes ? `<p class="text-[11px] italic text-zinc-500 dark:text-zinc-400 pt-1.5 border-t border-zinc-200 dark:border-zinc-800">${escapeHtml(t.notes)}</p>` : ''}
+                <div class="flex items-center justify-between pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                  <span class="text-[10px] font-bold uppercase text-zinc-400">Booking Code</span>
+                  <button type="button" onclick="copyText('${escapeHtml(t.code)}', 'Code ${escapeHtml(t.code)} copied!')" class="px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-mono text-xs font-black tracking-wider">
+                    ${escapeHtml(t.code)}
+                  </button>
+                </div>
+              </div>
+
+              ${!isUnlocked ? `
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-3 text-center rounded-2xl bg-white/60 dark:bg-zinc-950/65 backdrop-blur-[2px]">
+                  ${access === 'pending' ? `
+                    <span class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-extrabold">Payment Pending Approval</span>
+                    <p class="text-[10px] text-zinc-600 dark:text-zinc-300 mt-1">Approve in Admin Mode → Payments to unlock.</p>
+                  ` : `
+                    <p class="text-[11px] font-extrabold mb-2">Locked • Unlock Fee: <span class="text-emerald-600 dark:text-emerald-400">${formatUGX(fee)}</span></p>
+                    <button type="button" onclick="openPayModal('${t.id}')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-lg shadow-emerald-500/25 active:scale-95 transition">
+                      Pay to View Ticket
+                    </button>
+                  `}
+                </div>
+              ` : ''}
+            </div>
+
+            ${isAdmin ? `
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+                <button type="button" onclick="updateTicketStatus('${t.id}', 'Won')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">Won</button>
+                <button type="button" onclick="updateTicketStatus('${t.id}', 'Lost')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-bold">Lost</button>
+                <button type="button" onclick="updateTicketStatus('${t.id}', 'Pending')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">Pending</button>
+                <button type="button" onclick="openTicketModal('${t.id}')" class="ml-auto px-2.5 py-1.5 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-[10px] font-bold">Edit</button>
+                <button type="button" onclick="deleteTicket('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500 text-white text-[10px] font-bold">Delete</button>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Boot
+    initTheme();
+    tierPrices = loadJSON(KEYS.TIER_PRICES, null) || { ...DEFAULT_TIER_PRICES };
+    tickets = loadJSON(KEYS.TICKETS, null);
+    if (!Array.isArray(tickets) || tickets.length === 0) {
+      tickets = DEFAULT_TICKETS.slice();
+      saveJSON(KEYS.TICKETS, tickets);
+    }
+    payments = loadJSON(KEYS.PAYMENTS, []);
+    currentUser = loadJSON(KEYS.SESSION, null);
+    if (currentUser) enterApp();
+  </script>
+</body>
+</html>
